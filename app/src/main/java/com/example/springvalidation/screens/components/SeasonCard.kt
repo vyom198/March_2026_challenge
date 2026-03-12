@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -74,7 +75,8 @@ fun SeasonCard(
             when (state) {
                 SeasonState.LOADING -> {
                     CircularProgressIndicator(
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.testTag("loading_indicator")
                     )
                 }
 
@@ -107,6 +109,7 @@ fun SeasonCard(
                 SeasonState.WINTER -> stringResource(R.string.waiting_for_spring)
                 SeasonState.SPRING -> stringResource(R.string.waiting_for_spring) // Intentional bug: should show spring_is_here
             },
+            modifier = Modifier.testTag("status_text"),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface
         )
