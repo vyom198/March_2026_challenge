@@ -40,6 +40,7 @@ class SeasonStatusScreenTest {
         composeTestRule.setContent {
             SpringValidationTheme {
                 SeasonStatusScreen()
+
             }
         }
 
